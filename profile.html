@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile của Yến</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f0f0;
+            text-align: center;
+            padding: 20px;
+        }
+        .profile {
+            max-width: 600px;
+            margin: 0 auto;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        img {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            margin-bottom: 20px;
+        }
+        h1 {
+            color: #333;
+        }
+        p {
+            color: #666;
+            font-size: 18px;
+        }
+        .buttons {
+            margin-top: 20px;
+        }
+        button {
+            background-color: #007bff;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            margin: 5px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+        .firework {
+            position: absolute;
+            width: 5px;
+            height: 5px;
+            background-color: red;
+            border-radius: 50%;
+            animation: explode 1s ease-out forwards;
+        }
+        .game {
+            margin-top: 40px;
+            padding: 20px;
+            background: linear-gradient(135deg, #ff9a9e, #fecfef);
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+        .game h2 {
+            color: #fff;
+            font-size: 24px;
+            margin-bottom: 20px;
+        }
+        .question {
+            font-size: 20px;
+            color: #333;
+            margin-bottom: 20px;
+            background: #fff;
+            padding: 15px;
+            border-radius: 10px;
+        }
+        .score {
+            font-size: 18px;
+            color: #fff;
+            margin-bottom: 20px;
+        }
+        .game-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+        .game-buttons button {
+            background: #4CAF50;
+            font-size: 18px;
+            padding: 12px 25px;
+        }
+        .game-buttons button:hover {
+            background: #45a049;
+        }
+    </style>
+</head>
+<body>
+    <div class="profile">
+        <img src="anhcuato.jpg" alt="Ảnh của Yến">
+        <h1>Yến - Chuyên gia Kế toán & Phân tích dữ liệu</h1>
+        <p>Ứng dụng AI và lập trình để tối ưu hóa con số, quản lý dòng tiền và báo cáo quản trị chuyên sâu cho doanh nghiệp.</p>
+        <div class="buttons">
+            <button onclick="openLink('https://www.facebook.com/your-facebook-profile')">Facebook</button>
+            <button onclick="openLink('https://zalo.me/your-zalo-id')">Zalo</button>
+            <button onclick="sendToTelegram()">Kết nối Telegram</button>
+            <button onclick="fireworks()">Tặng quà</button>
+        </div>
+    </div>
+
+    <div class="profile game">
+        <h2>Thử tài Kế toán trưởng</h2>
+        <div class="score">Điểm: <span id="score">0</span></div>
+        <div class="question" id="question">Nhấn 'Bắt đầu' để chơi!</div>
+        <div class="game-buttons">
+            <button onclick="choose('Nợ')">Nợ</button>
+            <button onclick="choose('Có')">Có</button>
+            <button onclick="startGame()">Bắt đầu</button>
+        </div>
+    </div>
+
+    <script>
+        function openLink(url) {
+            window.open(url, '_blank');
+        }
+
+        function sendToTelegram() {
+            // Thay thế bằng link chat Telegram thực tế
+            const telegramLink = 'https://t.me/your-telegram-username';
+            window.open(telegramLink, '_blank');
+        }
+
+        function fireworks() {
+            for (let i = 0; i < 50; i++) {
+                const firework = document.createElement('div');
+                firework.className = 'firework';
+                firework.style.left = Math.random() * window.innerWidth + 'px';
+                firework.style.top = Math.random() * window.innerHeight + 'px';
+                firework.style.backgroundColor = `hsl(${Math.random() * 360}, 100%, 50%)`;
+                document.body.appendChild(firework);
+                setTimeout(() => {
+                    document.body.removeChild(firework);
+                }, 1000);
+            }
+        }
+
+        // Game logic
+        const questions = [
+            { text: 'Thu tiền bán hàng', answer: 'Có' },
+            { text: 'Chi tiền mua văn phòng phẩm', answer: 'Nợ' },
+            { text: 'Trả lương nhân viên', answer: 'Nợ' },
+            { text: 'Nhận tiền đầu tư từ chủ sở hữu', answer: 'Có' },
+            { text: 'Mua máy móc thiết bị', answer: 'Nợ' },
+            { text: 'Bán hàng trả góp', answer: 'Có' },
+            { text: 'Trả tiền điện nước', answer: 'Nợ' },
+            { text: 'Nhận lãi ngân hàng', answer: 'Có' },
+            { text: 'Mua nguyên vật liệu', answer: 'Nợ' },
+            { text: 'Trả nợ ngân hàng', answer: 'Nợ' }
+        ];
+        let currentQuestion = null;
+        let score = 0;
+
+        function startGame() {
+            score = 0;
+            document.getElementById('score').textContent = score;
+            nextQuestion();
+        }
+
+        function nextQuestion() {
+            if (questions.length === 0) {
+                document.getElementById('question').textContent = 'Hết câu hỏi! Điểm cuối: ' + score;
+                return;
+            }
+            const index = Math.floor(Math.random() * questions.length);
+            currentQuestion = questions.splice(index, 1)[0];
+            document.getElementById('question').textContent = currentQuestion.text;
+        }
+
+        function choose(choice) {
+            if (!currentQuestion) return;
+            if (choice === currentQuestion.answer) {
+                score += 10;
+                document.getElementById('score').textContent = score;
+                if (score >= 50 && score < 100) {
+                    alert('Chúc mừng! Đạt 50 điểm!');
+                    fireworks();
+                } else if (score >= 100) {
+                    alert('Xuất sắc! Đạt 100 điểm!');
+                    fireworks();
+                    // Extra fireworks for 100
+                    setTimeout(fireworks, 500);
+                }
+                nextQuestion();
+            } else {
+                alert('Lệch sổ! Sai rồi!');
+            }
+        }
+    </script>
+</body>
+</html>
